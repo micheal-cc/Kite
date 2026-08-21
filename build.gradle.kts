@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import xyz.jpenilla.runtask.task.AbstractRun
 import xyz.jpenilla.runpaper.task.RunServer
 import io.papermc.hangarpublishplugin.model.Platforms
+import net.minecrell.pluginyml.paper.PaperPluginDescription
 
 plugins {
     kotlin("jvm") version "2.4.10"
@@ -87,6 +88,14 @@ paper {
     generateLibrariesJson = true
     website = "https://echonine.dev/kite/"
     authors = listOf("Saturn745", "Grabsky")
+    // Scripts hooking into PvPManager expect it to be enabled before Kite loads them.
+    serverDependencies {
+        register("PvPManager") {
+            required = false
+            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
+            joinClasspath = true
+        }
+    }
 }
 
 runPaper.folia.registerTask()
